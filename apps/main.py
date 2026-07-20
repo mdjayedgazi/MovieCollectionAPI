@@ -26,16 +26,6 @@ def view_movies(db: Annotated[Session, Depends(get_db)]):
     return db.query(Movie).all()
 
 
-@app.get('/movies/{movie_id}')
-def view_specific_movie(db: Annotated[Session, Depends(get_db)], movie_id: int):
-    specific_movie = db.query(Movie).filter(Movie.movie_id == movie_id).first()
-
-    if specific_movie is not None:
-        return specific_movie
-    else:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail='Movie not found 😞')
 
 
 @app.get('/movies/sort')
@@ -65,6 +55,18 @@ def sort_movies(
         )
 
     return movies
+
+
+@app.get('/movies/{movie_id}')
+def view_specific_movie(db: Annotated[Session, Depends(get_db)], movie_id: int):
+    specific_movie = db.query(Movie).filter(Movie.movie_id == movie_id).first()
+
+    if specific_movie is not None:
+        return specific_movie
+    else:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail='Movie not found 😞')
 
 
 @app.post('/create_movies')

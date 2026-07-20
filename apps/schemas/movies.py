@@ -8,6 +8,14 @@ class Genre(str,Enum):
     drama = 'drama'
     thriller = 'thriller'
 
+class SortField(str, Enum):
+    duration = 'duration'
+    rating = 'rating'
+
+class SortOrder(str, Enum):
+    asc = 'asc'
+    desc = 'desc'
+
 class MovieCreate(BaseModel):
     movie_id: Annotated[
         int,
